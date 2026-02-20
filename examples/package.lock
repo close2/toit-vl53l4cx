@@ -1,0 +1,5 @@
+prefixes:
+  vl53l4cx: ..
+packages:
+  ..:
+    path: ..

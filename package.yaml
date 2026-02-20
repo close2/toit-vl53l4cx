@@ -1,0 +1,6 @@
+dependencies: {}
+description: Driver for the VL53L4CX Time-of-Flight (ToF) distance sensor.
+license: MIT
+name: vl53l4cx
+url: github.com/username/toit-tof-vl53l4cx
+version: 1.0.0
