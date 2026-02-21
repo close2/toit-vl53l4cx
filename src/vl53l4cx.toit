@@ -143,7 +143,7 @@ class Vl53l4cx:
   /**
   Configures the sensor for the given distance mode.
   Populates the configuration buffers.
-  The [mode] should be one of $DISTANCE-MODE-SHORT, $DISTANCE-MODE-MEDIUM, or $DISTANCE-MODE-LONG.
+  The $mode should be one of $DISTANCE-MODE-SHORT, $DISTANCE-MODE-MEDIUM, or $DISTANCE-MODE-LONG.
   */
   set-distance-mode mode/int:
     // Initialize standard/default values (simplified port of VL53L4CX_preset_mode_histogram_ranging).
@@ -289,7 +289,7 @@ class Vl53l4cx:
   between measurements (stop - set-roi - start - read - stop).
 
   The sensor has a 16x16 SPAD array (0..15).
-  [top-left-x], [top-left-y], [bot-right-x], [bot-right-y] define the rectangular area.
+  $top-left-x, $top-left-y, $bot-right-x, $bot-right-y define the rectangular area.
   Calculates the center SPAD and XY size.
   */
   set-coordinate-roi --top-left-x/int --top-left-y/int --bot-right-x/int --bot-right-y/int:
@@ -324,7 +324,7 @@ class Vl53l4cx:
 
   /**
   Scans multiple zones (ROIs) and yields the results for each zone.
-  The [rois] list should contain lists of 4 integers: `[top-left-x, top-left-y, bot-right-x, bot-right-y]`.
+  The $rois list should contain lists of 4 integers: `[top-left-x, top-left-y, bot-right-x, bot-right-y]`.
   The block is called with `(roi-index/int, ranging-result/RangingResult)` for each zone.
   */
   scan-zones rois/List=[ [0, 15, 15, 0] ] [block]:
@@ -411,8 +411,8 @@ class Vl53l4cx:
     return null
 
   /**
-  Scans the given [rois] and returns a list of distances.
-  The distances correspond to the elements in [rois].
+  Scans the given $rois and returns a list of distances.
+  The distances correspond to the elements in $rois.
   Returns `null` for a zone if its measurement is invalid.
   */
   read-zones rois/List=[ [0, 15, 15, 0] ] -> List:
